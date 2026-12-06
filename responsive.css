@@ -1,0 +1,239 @@
+/* Shared mobile-first layout. Loaded last on every page.
+   48rem: tablet; 64rem: laptop; 90rem: wide desktop. */
+:root {
+  --page-gutter: clamp(1rem, 3vw, 3.5rem);
+  --content-width: 90rem;
+  --layout-gap: clamp(1rem, 2.5vw, 2rem);
+  --header-offset: 8.5rem;
+  scroll-padding-top: var(--header-offset);
+}
+html { overflow-wrap: break-word; }
+body { min-inline-size: 0; }
+img, video, svg, iframe { max-inline-size: 100%; }
+button, input, select, textarea { font: inherit; }
+button, summary, .button, .text-button, .language-switch a,
+.guide-header a, .guide-links a, .seen, .round {
+  min-block-size: 2.75rem;
+}
+button, .round, .language-switch a { min-inline-size: 2.75rem; }
+input[type="search"], input[type="text"] { min-block-size: 2.75rem; font-size: 1rem; }
+button, a, summary { touch-action: manipulation; }
+:focus-visible { outline: .1875rem solid #e5f8bf; outline-offset: .25rem; }
+[hidden] { display: none !important; }
+.wrap { inline-size: 100%; max-inline-size: var(--content-width); padding-inline: var(--page-gutter); }
+.section { padding-block: clamp(3rem, 7vw, 6.5rem); }
+.section-heading, .series-heading { display: block; margin-block-end: 2rem; }
+.section-heading > p, .series-heading > p { max-inline-size: 60ch; margin-block-start: 1.25rem; }
+.section-heading h2, .sources-section h2 { font-size: clamp(2.25rem, 1.4rem + 3vw, 4.5rem); line-height: 1.1; }
+.series-heading h3 { font-size: clamp(2rem, 1.3rem + 2vw, 3.5rem); }
+.section-heading > *, .series-heading > *, .route-toolbar > *, .cast-toolbar > *,
+.archive-panel > *, .series-season > *, .dialog-layout > *, .sources-section > * { min-inline-size: 0; }
+
+/* Header stays in document flow: zoom and translated labels cannot cover the hero. */
+.cinema-header {
+  position: sticky; inset: 0 0 auto; height: auto; min-height: 0;
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center; gap: .25rem .5rem;
+  padding: .5rem var(--page-gutter);
+  background: #07110df5; border-block-end: 1px solid #344231;
+  pointer-events: auto;
+}
+.nav-corner { grid-column: 1; grid-row: 1 / 3; gap: 0; align-self: start; }
+.site-symbol { display: none; }
+.menu-circle { inline-size: 2.75rem; block-size: 2.75rem; }
+#chapter-name { display: none; }
+.cinema-wordmark {
+  position: static; transform: none; grid-column: 2; grid-row: 1 / 3;
+  inline-size: auto; max-inline-size: none; padding: 0; align-self: center;
+}
+.cinema-wordmark > span { font: 700 clamp(1.1rem, 3vw, 1.5rem)/1.2 var(--heading); letter-spacing: .1em; }
+.cinema-wordmark > img { inline-size: clamp(5rem, 13vw, 7rem); block-size: auto; margin: .25rem auto 0; }
+.cinema-header .spoiler-toggle { grid-column: 3; grid-row: 1; padding: .5rem; font-size: .875rem; height: auto; min-height: 2.75rem; white-space: normal; }
+.cinema-header .eye { display: none; }
+.cinema-header .language-switch { position: static; grid-column: 3; grid-row: 2; background: none; gap: .125rem; }
+.language-switch a { display: inline-flex; justify-content: center; align-items: center; padding: .5rem; font-size: .875rem; }
+.desktop-nav { display: none; }
+.cinema-menu {
+  inset: var(--header-offset) var(--page-gutter) auto;
+  inline-size: auto; max-inline-size: 32rem;
+  max-block-size: calc(100dvh - var(--header-offset) - 1rem);
+  padding: 1rem; display: grid; grid-template-columns: minmax(0, 1fr);
+  gap: .25rem; align-content: start; overflow-y: auto; overscroll-behavior: contain;
+}
+.cinema-menu a { min-block-size: 3.5rem; padding: .75rem; font-size: 1.5rem; line-height: 1.2; }
+.cinema-menu a span { font-size: .75rem; line-height: 1.4; letter-spacing: .08em; }
+.menu-dismiss { position: sticky; top: 0; justify-self: end; z-index: 1; padding: .5rem 1rem; background: #14241a; border: 1px solid #829576; border-radius: .25rem; }
+
+/* Hero text and controls use normal flow rather than absolute bottom offsets. */
+.cinema-hero {
+  height: auto; min-height: calc(100svh - 7rem); max-height: none;
+  display: flex; flex-direction: column; align-items: stretch;
+  gap: 1.25rem; padding: clamp(7rem, 22svh, 14rem) var(--page-gutter) 1.5rem;
+}
+.cinema-statement.home-intro {
+  position: relative; inset: auto; margin: auto 0 0; padding: 0;
+  inline-size: 100%; max-inline-size: 42rem; transform: none;
+}
+.home-intro .hero-kicker { font-size: .875rem; margin-block-end: .75rem; }
+.home-intro h1 strong { font-size: clamp(2.5rem, 1.2rem + 5vw, 5.5rem); line-height: 1.05; }
+.home-intro .hero-film-name { font-size: .875rem; letter-spacing: .08em; }
+.home-intro .hero-description { font-size: 1rem; line-height: 1.65; max-inline-size: 48ch; margin-block: 1.25rem; }
+.hero-actions { display: grid; grid-template-columns: minmax(0, 1fr); gap: .75rem; margin: 0; }
+.hero-actions .button { padding: .875rem 1.25rem; min-height: 3rem; font-size: 1rem; }
+.home-intro .hero-assurance { font-size: .875rem; max-inline-size: none; margin-block-start: 1rem; }
+.hero-tools { display: flex; flex-direction: column; align-items: start; gap: .75rem; position: relative; z-index: 4; }
+.cinema-hero .motion-toggle, .cinema-hero .scroll-cue, .cinema-hero .cinema-credit {
+  position: static; inset: auto; transform: none; max-width: 100%; margin: 0;
+}
+.cinema-hero .motion-toggle { white-space: normal; font-size: .875rem; min-height: 2.75rem; text-align: start; }
+.cinema-hero .scroll-cue { font-size: .875rem; min-height: 2.75rem; }
+.cinema-hero .cinema-credit { font-size: .75rem; line-height: 1.6; }
+.cinema-image { object-position: 55% center; }
+.cinema-shade { background: linear-gradient(0deg,#06100b 0%,#06100be8 35%,#06100b15 85%); }
+.cinema-trailer, .past-hero .cinema-trailer {
+  right: max(1rem, env(safe-area-inset-right)); bottom: max(1rem, env(safe-area-inset-bottom));
+  inline-size: 3rem; block-size: 3rem; min-height: 3rem; padding: .5rem; border-radius: 50%;
+}
+.cinema-trailer-thumb, .cinema-trailer > span:nth-child(2) { display: none; }
+.doom-scroll-story { height: 180svh; }
+.story-bottom { inset-inline: var(--page-gutter); bottom: 1.5rem; }
+.story-bottom > span { display: none; }
+.story-bottom > a { min-block-size: 2.75rem; font-size: 1rem; }
+.doom-sanctum { min-height: 0; }
+.sanctum-copy { padding: clamp(12rem, 35vw, 22rem) var(--page-gutter) 4rem; }
+.sanctum-copy h2 { font-size: clamp(3.25rem, 10vw, 7rem); }
+
+/* Content grids grow only when a usable card width is available. */
+.route-toolbar { display: flex; flex-direction: column; align-items: stretch; gap: 1rem; }
+.tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; width: 100%; }
+.tabs button { min-width: 0; text-align: start; padding: .875rem .25rem; }
+.tabs button span { display: block; margin: .25rem 0 0; }
+.progress-info { display: flex; justify-content: space-between; flex-wrap: wrap; text-align: start; gap: 1rem; padding-block: .5rem; }
+.carousel-controls { gap: .75rem; }
+.carousel-controls > p { min-width: 0; max-width: none; font-size: .875rem; }
+.carousel-controls > div { flex: none; }
+.film-track { gap: 1rem; scroll-padding-inline: .25rem; padding: .25rem .25rem 1.25rem; }
+.film-card { flex: 0 0 78%; max-width: none; }
+.film-card h3 { font-size: 1.4rem; min-height: 0; }
+.poster-button::after { opacity: 1; }
+.cast-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 1rem; }
+.cast-image { aspect-ratio: 4 / 5; }
+.cast-card h3 { font-size: clamp(1.25rem, 1rem + .8vw, 1.75rem); line-height: 1.2; }
+.cast-card > p { font-size: .875rem; }
+.team-label { font-size: .75rem; letter-spacing: 0; left: .5rem; bottom: .5rem; max-width: calc(100% - 1rem); }
+.filter-row { gap: .5rem; }
+.filter-row button, .theory-filters button { font-size: .875rem; min-height: 2.75rem; padding: .625rem .75rem; }
+.search, .theory-search { width: 100%; max-width: none; min-width: 0; }
+.search input { min-width: 0; }
+.series-grid, .guide-grid, #related-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--layout-gap); }
+.series-season { display: grid; grid-template-columns: minmax(0, 1fr); }
+.season-poster { width: min(65%, 14rem); height: auto; aspect-ratio: 2 / 3; margin: 1.5rem auto 0; }
+.season-poster img { min-height: 0; height: 100%; object-fit: contain; }
+.season-copy { padding: 1.5rem; }
+.season-copy h4 { font-size: clamp(2.5rem, 5vw, 3.5rem); }
+.theory-controls { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+.theory-search { margin: 0; }
+.theory-filters { display: flex; flex-wrap: wrap; }
+.theory-filters button { flex: 1 1 7rem; }
+.related-copy { padding: 1.25rem; }
+.related-copy h4 { font-size: clamp(1.75rem, 1.2rem + 2vw, 2.5rem); }
+#additional-theory-list { grid-template-columns: minmax(0, 1fr); }
+.archive-panel { grid-template-columns: minmax(0, 1fr); gap: var(--layout-gap); }
+.archive-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; }
+.archive-tabs button { min-width: 0; min-height: 3rem; font-size: .9375rem; padding: .625rem; }
+.archive-explainer h3 { font-size: clamp(2rem, 1.3rem + 2vw, 3rem); }
+.archive-demo { padding: 1.25rem; max-width: 100%; }
+.concept-table-wrap { max-width: 100%; overflow-x: auto; }
+.concept-table { table-layout: fixed; width: 100%; }
+.concept-table th, .concept-table td { overflow-wrap: anywhere; padding: .75rem .375rem; font-size: .875rem; }
+.sources-section { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+.guide-links { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; }
+.guide-links a { padding-block: .625rem; }
+.guide-body { max-width: 75rem; padding: clamp(2rem, 5vw, 4rem) var(--page-gutter); }
+.guide-body h1 { font-size: clamp(2.25rem, 1.4rem + 4vw, 5rem); line-height: 1.1; }
+.guide-body p, .guide-list { font-size: 1rem; line-height: 1.8; }
+.guide-body > p, .guide-body > .guide-list { max-inline-size: 72ch; }
+.guide-body a { overflow-wrap: anywhere; }
+.guide-header { display: flex; flex-wrap: wrap; padding: 1rem var(--page-gutter) !important; gap: .75rem 1.5rem; }
+.guide-header nav { display: flex; flex-wrap: wrap; width: auto; gap: .5rem 1rem; }
+.guide-list { padding-inline-start: 1.25rem; }
+.guide-list li + li { margin-block-start: 1rem; }
+.footer { flex-direction: column; align-items: start; gap: 1.5rem; padding-block: 2rem 5rem; }
+.footer > p { max-width: 65ch; }
+dialog { width: min(56rem, calc(100% - 2rem)); max-height: calc(100dvh - 2rem); margin: auto; }
+.dialog-content { padding: 3.75rem 1.25rem 1.5rem; overflow-wrap: anywhere; }
+.dialog-content h2 { font-size: clamp(2rem, 1.3rem + 3vw, 3rem); }
+.dialog-layout { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+.dialog-layout > img { width: min(12rem, 100%); height: auto; max-height: 18rem; object-fit: contain; justify-self: center; }
+.dialog-close { width: 2.75rem; height: 2.75rem; }
+.video-frame { width: 100%; height: auto; aspect-ratio: 16 / 9; }
+
+@media (min-width: 30rem) {
+  .hero-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 34rem; }
+  .film-card { flex-basis: calc((100% - 1rem) / 2); }
+  .series-season { grid-template-columns: minmax(8rem, .65fr) minmax(0, 1fr); }
+  .season-poster { width: 100%; margin: 0; align-self: start; }
+}
+@media (min-width: 48rem) {
+  .site-symbol { display: flex; width: 2.75rem; height: 2.75rem; }
+  .cinema-hero { padding-top: clamp(8rem, 22svh, 15rem); gap: 1.5rem; }
+  .hero-tools { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; }
+  .cinema-shade { background: linear-gradient(90deg,#06100be8, #06100b55 65%,transparent),linear-gradient(0deg,#06100b,transparent 80%); }
+  .cast-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #related-grid, .guide-grid, #additional-theory-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .film-card { flex-basis: calc((100% - 2rem) / 3); }
+  .archive-tabs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .route-toolbar { flex-direction: row; align-items: center; justify-content: space-between; }
+  .tabs { width: auto; min-width: 18rem; }
+  .progress-info { min-width: 12rem; }
+  .dialog-content { padding: 3.75rem 2rem 2rem; }
+  .dialog-layout { grid-template-columns: minmax(9rem, .55fr) minmax(0, 1fr); }
+  .dialog-layout > img { width: 100%; max-height: 25rem; }
+}
+@media (min-width: 64rem) {
+  :root { --header-offset: 10rem; }
+  .cinema-header { grid-template-columns: auto minmax(0, 1fr) auto auto; gap: .5rem 1rem; }
+  .nav-corner { grid-row: 1; align-self: center; }
+  .cinema-wordmark { grid-row: 1; justify-self: start; }
+  .cinema-wordmark > img { display: none; }
+  .cinema-header .spoiler-toggle { grid-column: 3; }
+  .cinema-header .language-switch { grid-column: 4; grid-row: 1; }
+  .desktop-nav { display: flex; grid-column: 1 / -1; justify-content: center; flex-wrap: wrap; gap: .25rem 2rem; }
+  .desktop-nav a { min-height: 2.75rem; padding: .625rem .25rem; font-size: 1rem; }
+  .cinema-hero { min-height: calc(100svh - 8rem); padding-top: 7rem; }
+  .section-heading, .series-heading { display: flex; align-items: end; justify-content: space-between; gap: 2rem; }
+  .section-heading > p, .series-heading > p { max-width: 42ch; flex: 0 1 40%; }
+  .cast-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .film-card { flex-basis: calc((100% - 3rem) / 4); }
+  .series-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .series-season { grid-template-columns: minmax(0, 1fr); }
+  .season-poster { width: min(60%, 13rem); margin: 1.5rem auto 0; }
+  .archive-panel { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
+  .sources-section { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .theory-controls { grid-template-columns: minmax(0, 1fr) minmax(14rem, .6fr); align-items: center; }
+  .guide-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .footer { flex-direction: row; flex-wrap: wrap; align-items: center; }
+  .doom-scroll-story { height: 220svh; }
+}
+@media (min-width: 90rem) {
+  :root { --page-gutter: max(2rem, calc((100vw - 84rem) / 2)); }
+  .wrap, .guide-body { --page-gutter: 3rem; }
+  .cinema-hero { padding-top: 9rem; }
+  .home-intro .hero-description { font-size: 1.125rem; }
+  #related-grid, #additional-theory-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .series-season { grid-template-columns: minmax(0, .7fr) minmax(0, 1fr); }
+  .season-poster { width: 100%; margin: 0; }
+}
+/* Reflow at high zoom or on short landscape screens, with no fixed text heights. */
+@media (max-height: 32rem) {
+  .cinema-header { position: relative; }
+  .cinema-hero { min-height: 0; padding-top: 3rem; }
+  .cinema-menu { inset-block-start: 1rem; max-block-size: calc(100dvh - 2rem); z-index: 40; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+.motion-disabled .cinema-statement.home-intro { opacity: 1 !important; }
+/* Keyboard users must never focus controls hidden by entrance animations. */
+.reveal-item:focus-within { opacity: 1 !important; transform: none !important; }
