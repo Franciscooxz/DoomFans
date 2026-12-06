@@ -555,7 +555,7 @@ window.DOOMSDAY_DATA = {
       "title": "Loki",
       "season": 1,
       "year": 2021,
-      "poster": "assets/loki-season-1.jpg",
+      "poster": "assets/loki-season-1-optimized.webp",
       "source": "https://press.disneyplus.com/disney-plus/loki/logos",
       "why": "An introduction to the TVA, variants and the paths a timeline can take."
     },
