@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://doom-fans.doomfans.workers.dev/sitemap.xml
