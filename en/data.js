@@ -390,6 +390,62 @@ window.DOOMSDAY_DATA = {
       "checked": "2026-11-27",
       "imageSource": "https://d23.com/meet-the-new-characters-of-black-panther-wakanda-forever/",
       "imageDescription": "Alex Livinalli as Attuma in Black Panther: Wakanda Forever. His Doomsday role remains unverified in this guide."
+    },
+    {
+      "id": "cast-wanda",
+      "actor": "Elizabeth Olsen",
+      "character": "Wanda Maximoff",
+      "name": "Scarlet Witch",
+      "team": "Team to be confirmed",
+      "image": "assets/wanda-reference.jpg",
+      "actorConfirmed": false,
+      "roleConfirmed": false,
+      "confirmationBasis": "editorial",
+      "editorialNote": "Confirmed by the project’s editorial decision. An official announcement has not been independently verified in this guide. Team affiliation is not established.",
+      "source": "https://movies.disney.com/doctor-strange-in-the-multiverse-of-madness",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "cast-hulk",
+      "actor": "Mark Ruffalo",
+      "character": "Hulk / Bruce Banner",
+      "name": "A clue involving Doom",
+      "team": "Team to be confirmed",
+      "image": "assets/theory-hulk.webp",
+      "actorConfirmed": false,
+      "roleConfirmed": false,
+      "confirmationBasis": "editorial",
+      "editorialNote": "Confirmed by the project’s editorial decision. An official announcement has not been independently verified in this guide. Team affiliation is not established.",
+      "source": "https://www.disneyplus.com/explore/articles/avengers-endgame-encore",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "cast-doctor-strange",
+      "actor": "Benedict Cumberbatch",
+      "character": "Doctor Strange",
+      "name": "The sorcerer and the multiverse",
+      "team": "Team to be confirmed",
+      "image": "assets/theory-strange.jpg",
+      "actorConfirmed": false,
+      "roleConfirmed": false,
+      "confirmationBasis": "editorial",
+      "editorialNote": "Confirmed by the project’s editorial decision. An official announcement has not been independently verified in this guide. Team affiliation is not established.",
+      "source": "https://movies.disney.com/doctor-strange-in-the-multiverse-of-madness",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "cast-captain-marvel",
+      "actor": "Brie Larson",
+      "character": "Captain Marvel",
+      "name": "Carol Danvers",
+      "team": "Team to be confirmed",
+      "image": "assets/theory-captain-marvel.jpg",
+      "actorConfirmed": false,
+      "roleConfirmed": false,
+      "confirmationBasis": "editorial",
+      "editorialNote": "Confirmed by the project’s editorial decision. An official announcement has not been independently verified in this guide. Team affiliation is not established.",
+      "source": "https://movies.disney.com/the-marvels",
+      "checked": "2026-12-06"
     }
   ],
   "films": [
@@ -571,61 +627,6 @@ window.DOOMSDAY_DATA = {
   ],
   "relatedCharacters": [
     {
-      "id": "wanda",
-      "actor": "Elizabeth Olsen",
-      "character": "Wanda Maximoff",
-      "alias": "Scarlet Witch",
-      "image": "assets/wanda-reference.jpg",
-      "actorConfirmed": false,
-      "source": "https://movies.disney.com/doctor-strange-in-the-multiverse-of-madness",
-      "confirmationSources": [
-        "https://movies.disney.com/avengers-doomsday",
-        "https://www.disneyplus.com/es-mx/explore/articles/avengers-doomsday-cast-characters"
-      ],
-      "checked": "2026-11-27",
-      "why": "Press coverage describes a narrative clue connecting Wanda to Doom. She was absent from the published cast list reviewed for this guide.",
-      "theory": "A connection in another production could matter to a future film. This scene alone leaves Wanda's role and level of involvement in Doomsday open.",
-      "evidenceType": "clue",
-      "evidenceSource": "https://www.thewrap.com/creative-content/tv-shows/visionquest-finale-does-wanda-come-back-terry-matalas-interview/",
-      "spoilerEvidence": "TheWrap describes a VisionQuest post-credits scene in which Doom addresses Wanda and she wakes among the rubble. The reported scene fuels this theory."
-    },
-    {
-      "id": "hulk",
-      "character": "Hulk / Bruce Banner",
-      "actor": "Mark Ruffalo",
-      "alias": "A clue involving Doom",
-      "image": "assets/theory-hulk.webp",
-      "source": "https://www.disneyplus.com/explore/articles/avengers-endgame-encore",
-      "why": "Coverage of Endgame: Encore describes a scene involving Doom that provides a concrete narrative clue.",
-      "theory": "The scene suggests a connection. Banner's role remains open and the published cast list reviewed here does not include him.",
-      "evidenceSource": "https://thedirect.com/article/avengers-doomsday-directors-doom-collecting-people-hulk",
-      "evidenceType": "clue",
-      "spoilerEvidence": "The Direct describes Doom approaching Bruce Banner in a scene added to Endgame: Encore. The article cites the Russos' comments to Empire about Doom's interest in other people.",
-      "actorConfirmed": false,
-      "confirmationSources": [
-        "https://movies.disney.com/avengers-doomsday"
-      ],
-      "checked": "2026-11-27"
-    },
-    {
-      "id": "doctor-strange",
-      "character": "Doctor Strange",
-      "actor": "Benedict Cumberbatch",
-      "alias": "The sorcerer and the multiverse",
-      "image": "assets/theory-strange.jpg",
-      "source": "https://movies.disney.com/doctor-strange-in-the-multiverse-of-madness",
-      "why": "His on-screen travels through other worlds make him a frequent subject of speculation.",
-      "theory": "Reports and speculation conflict. His importance in earlier stories leaves his Doomsday involvement unconfirmed.",
-      "evidenceSource": "https://www.cinemablend.com/superheroes/marvel-cinematic-universe/avengers-doomsday-release-date-cast-things-we-know",
-      "evidenceType": "theory",
-      "spoilerEvidence": "",
-      "actorConfirmed": false,
-      "confirmationSources": [
-        "https://movies.disney.com/avengers-doomsday"
-      ],
-      "checked": "2026-11-27"
-    },
-    {
       "id": "vision",
       "actor": "Paul Bettany",
       "character": "Vision",
@@ -760,24 +761,6 @@ window.DOOMSDAY_DATA = {
       "source": "https://movies.disney.com/doctor-strange-in-the-multiverse-of-madness",
       "why": "His connection to the MCU's magical characters puts him in discussions about possible crossovers.",
       "theory": "This profile covers speculation. The image features characters from a previous film.",
-      "evidenceSource": "https://nerdist.com/article/characters-not-confirmed-avengers-doomsday/",
-      "evidenceType": "theory",
-      "spoilerEvidence": "",
-      "actorConfirmed": false,
-      "confirmationSources": [
-        "https://movies.disney.com/avengers-doomsday"
-      ],
-      "checked": "2026-11-27"
-    },
-    {
-      "id": "captain-marvel",
-      "character": "Captain Marvel",
-      "actor": "Brie Larson",
-      "alias": "Carol Danvers",
-      "image": "assets/theory-captain-marvel.jpg",
-      "source": "https://movies.disney.com/the-marvels",
-      "why": "Her role in cosmic stories inspires ideas for another team-up.",
-      "theory": "Her MCU role explains the speculation. Her return remains unconfirmed here.",
       "evidenceSource": "https://nerdist.com/article/characters-not-confirmed-avengers-doomsday/",
       "evidenceType": "theory",
       "spoilerEvidence": "",
