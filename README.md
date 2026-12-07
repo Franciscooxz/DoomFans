@@ -25,7 +25,7 @@ Abrir http://localhost:8080/ o http://localhost:8080/en/.
 
 ## Publicación
 
-El ZIP recibido contiene los archivos estáticos, pero no la configuración de la cuenta de Cloudflare ni un flujo de despliegue. Subir cambios a GitHub no garantiza que se actualice Cloudflare: se debe comprobar o configurar esa integración por separado.
+Cloudflare Workers Builds publica los archivos estáticos mediante wrangler.jsonc. Configuración del panel: rama main, directorio raíz /, build command vacío y deploy command npx wrangler deploy. La conexión de GitHub debe estar activa. .assetsignore excluye configuración, documentación y archivos locales de la publicación.
 
 Los derechos de las imágenes corresponden a sus respectivos titulares; esta importación no establece una licencia nueva.
 
